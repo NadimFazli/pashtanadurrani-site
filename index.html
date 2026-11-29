@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pashtana Durrani — Founder, Author &amp; Scholar</title>
+  <meta name="description" content="Official portfolio of Pashtana Durrani, M.Ed. — Founder &amp; Executive Director of LEARN Afghan, Founder of Learnistan, International Scholar-in-Residence at the Wellesley Centers for Women, and author of Last to Eat, Last to Learn." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap');
+
+    :root {
+      --bg-ivory: #FAFAF8;
+      --bg-surface: #FFFFFF;
+      --ink-primary: #1C1917;
+      --ink-secondary: #57534E;
+      --accent-garnet: #7F1D1D;
+      --accent-garnet-dark: #631717;
+      --border-stone: #E7E5E4;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-ivory);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+    }
+
+    .nav-link-active {
+      color: #7F1D1D;
+      font-weight: 600;
+    }
+
+    .placeholder-tag {
+      display: inline-block;
+      background-color: #FEF3C7;
+      color: #92400E;
+      border: 1px dashed #D97706;
+      border-radius: 0.375rem;
+      padding: 0.125rem 0.5rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      line-height: 1.4;
+      transition: opacity 0.2s ease, background-color 0.2s ease;
+    }
+
+    body.hide-placeholders .placeholder-tag {
+      background-color: #F5F5F4;
+      color: #57534E;
+      border-color: #D6D3D1;
+    }
+
+    .view-panel {
+      display: none;
+    }
+    .view-panel.active {
+      display: block;
+    }
+
+    .photo-placeholder {
+      background: linear-gradient(145deg, #F5F2EE 0%, #EAE5DE 100%);
+      border: 1.5px dashed #C7BBAE;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Subtle Editor Review Bar (Remove before final production launch) -->
+  <div id="review-banner" class="bg-stone-900 text-stone-200 text-xs py-2 px-4 border-b border-stone-800">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-amber-400"></span>
+        <span><strong>Draft Preview (Placeholders Active):</strong> Highlighted tags mark verified stats, portraits, and files needed from Qasim/Sahar/Khoshal before launch.</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="toggle-placeholders-btn" type="button" class="px-2.5 py-1 rounded bg-stone-800 hover:bg-stone-700 text-stone-100 border border-stone-700 transition">
+          Mute Placeholder Highlights
+        </button>
+        <button id="dismiss-banner-btn" type="button" class="text-stone-400 hover:text-white transition" aria-label="Dismiss preview banner">
+          ✕
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Header -->
+  <header class="sticky top-0 z-40 bg-[#FAFAF8]/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <button type="button" data-nav="home" class="text-left group focus:outline-none">
+        <span class="font-serif-editorial text-xl sm:text-2xl font-semibold tracking-tight text-stone-900 group-hover:text-[#7F1D1D] transition">
+          Pashtana Durrani
+        </span>
+      </button>
+
+      <!-- Desktop Navigation (6 clean portfolio items, zero cart icon, zero speaker ad CTA) -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-700" aria-label="Primary navigation">
+        <button type="button" data-nav="home" class="nav-btn hover:text-[#7F1D1D] transition">Home</button>
+        <button type="button" data-nav="home" data-anchor="learn" class="nav-btn hover:text-[#7F1D1D] transition">LEARN &amp; Learnistan</button>
+        <button type="button" data-nav="home" data-anchor="wcw" class="nav-btn hover:text-[#7F1D1D] transition">WCW Research</button>
+        <button type="button" data-nav="book" class="nav-btn hover:text-[#7F1D1D] transition">Book</button>
+        <button type="button" data-nav="media" class="nav-btn hover:text-[#7F1D1D] transition">Media &amp; Press</button>
+        <button type="button" data-nav="contact" class="nav-btn px-3.5 py-1.5 rounded-full border border-stone-300 hover:border-[#7F1D1D] hover:text-[#7F1D1D] transition">Contact</button>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg text-stone-700 hover:bg-stone-200/70 transition" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-stone-200 bg-white px-4 py-4 space-y-2 shadow-sm">
+      <button type="button" data-nav="home" class="mobile-nav-btn block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-stone-800 hover:bg-stone-100">Home</button>
+      <button type="button" data-nav="home" data-anchor="learn" class="mobile-nav-btn block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-stone-800 hover:bg-stone-100">LEARN &amp; Learnistan</button>
+      <button type="button" data-nav="home" data-anchor="wcw" class="mobile-nav-btn block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-stone-800 hover:bg-stone-100">WCW Research</button>
+      <button type="button" data-nav="book" class="mobile-nav-btn block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-stone-800 hover:bg-stone-100">Book</button>
+      <button type="button" data-nav="media" class="mobile-nav-btn block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-stone-800 hover:bg-stone-100">Media &amp; Press</button>
+      <button type="button" data-nav="contact" class="mobile-nav-btn block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-[#7F1D1D] bg-red-50/70 hover:bg-red-50">Contact</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+
+    <!-- ==================== VIEW 1: HOME (ABOUT ME) ==================== -->
+    <div id="view-home" class="view-panel active">
+
+      <!-- Hero Section -->
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-20 sm:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7F1D1D]">
+              Founder · Author · Scholar
+            </p>
+            <h1 class="font-serif-editorial text-4xl sm:text-5xl lg:text-[3.5rem] font-medium leading-[1.1] tracking-tight text-stone-900">
+              Pashtana Durrani
+            </h1>
+            <p class="text-base sm:text-lg font-medium text-stone-700 leading-relaxed">
+              Founder &amp; Executive Director of <a href="https://learnafghan.org/" target="_blank" rel="noopener noreferrer" class="underline decoration-stone-300 underline-offset-4 hover:decoration-[#7F1D1D] hover:text-[#7F1D1D]">LEARN Afghan</a> · Founder of <a href="https://learnistan.org/" target="_blank" rel="noopener noreferrer" class="underline decoration-stone-300 underline-offset-4 hover:decoration-[#7F1D1D] hover:text-[#7F1D1D]">Learnistan</a> · International Scholar-in-Residence at the <a href="https://www.wcwonline.org/Active-Researchers/pashtana-durrani" target="_blank" rel="noopener noreferrer" class="underline decoration-stone-300 underline-offset-4 hover:decoration-[#7F1D1D] hover:text-[#7F1D1D]">Wellesley Centers for Women</a> · Author of <em>Last to Eat, Last to Learn</em>
+            </p>
+            <p class="text-stone-600 text-base leading-relaxed max-w-2xl">
+              An Afghan education leader, researcher, and author building resilient learning systems, community healthcare pathways, and culturally grounded technology for communities excluded from formal education.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="https://learnafghan.org/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#7F1D1D] text-white text-sm font-medium hover:bg-[#631717] transition">
+                Explore LEARN Afghan
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a href="https://www.wcwonline.org/Active-Researchers/pashtana-durrani" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-stone-800 border border-stone-300 text-sm font-medium hover:border-[#7F1D1D] hover:text-[#7F1D1D] transition">
+                WCW Research Profile
+                <span aria-hidden="true">↗</span>
+              </a>
+              <button type="button" data-nav="book" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-stone-100 text-stone-800 text-sm font-medium hover:bg-stone-200 transition">
+                Read About the Book
+              </button>
+            </div>
+          </div>
+
+          <!-- Editorial Portrait Slot (Placeholder) -->
+          <div class="lg:col-span-5">
+            <div class="photo-placeholder rounded-2xl aspect-[4/5] w-full max-w-md mx-auto flex flex-col items-center justify-center p-8 text-center">
+              <div class="w-16 h-16 rounded-full bg-stone-200/80 flex items-center justify-center mb-4 text-stone-500">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                </svg>
+              </div>
+              <p class="font-serif-editorial text-lg text-stone-800 font-medium mb-2">Approved Editorial Portrait</p>
+              <p class="text-xs text-stone-600 mb-3">Clean 4:5 vertical crop · Min. 1600px wide · Zero overlap</p>
+              <span class="placeholder-tag">[MISSING DATA — INSERT HERE: Approved high-res portrait of Pashtana Durrani from Qasim/Sahar/Khoshal]</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Endorsement Quote Band -->
+      <section class="bg-white border-y border-stone-200 py-14 sm:py-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <blockquote class="font-serif-editorial italic text-xl sm:text-2xl lg:text-[1.65rem] text-stone-800 leading-relaxed">
+            “Pashtana’s voice is once-in-a-generation. A born leader who took her own dreams and broke them into a thousand pieces to share with others. Her story is an inspiration. Her work, a mission—more necessary now than ever. Pashtana Durrani came to live out loud. And we should all be listening.”
+          </blockquote>
+          <p class="mt-5 text-sm font-semibold tracking-wide uppercase text-stone-500">
+            — Amna Nawaz, Co-Anchor, PBS NewsHour
+          </p>
+        </div>
+      </section>
+
+      <!-- Canonical Bio Section -->
+      <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+          <div class="lg:col-span-4">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7F1D1D] mb-2">Biography</p>
+            <h2 class="font-serif-editorial text-3xl sm:text-4xl font-medium text-stone-900">
+              About Pashtana Durrani
+            </h2>
+            <p class="mt-4 text-sm text-stone-500 leading-relaxed">
+              M.Ed. in Education Policy Analysis, Harvard Graduate School of Education
+            </p>
+          </div>
+          <div class="lg:col-span-8 space-y-5 text-stone-700 leading-relaxed text-base">
+            <p>
+              Pashtana Durrani, M.Ed., is the Founder and Executive Director of <a href="https://learnafghan.org/" target="_blank" rel="noopener noreferrer" class="text-[#7F1D1D] underline underline-offset-4">LEARN Afghan</a>, the Founder of <a href="https://learnistan.org/" target="_blank" rel="noopener noreferrer" class="text-[#7F1D1D] underline underline-offset-4">Learnistan</a>, an International Scholar-in-Residence at the <a href="https://www.wcwonline.org/Active-Researchers/pashtana-durrani" target="_blank" rel="noopener noreferrer" class="text-[#7F1D1D] underline underline-offset-4">Wellesley Centers for Women</a>, and the author of <button type="button" data-nav="book" class="text-[#7F1D1D] underline underline-offset-4 italic">Last to Eat, Last to Learn: My Life in Afghanistan Fighting to Educate Women</button> (Citadel Press, 2024).
+            </p>
+            <p>
+              In 2018, she founded LEARN Afghan to expand safe, community-based digital education and healthcare access for Afghan girls. Today, LEARN reaches <span class="placeholder-tag">[MISSING DATA — INSERT HERE: Single verified student, school, province, and radio/SIM reach counts from Qasim/Sahar/Khoshal]</span>. Building on that work, she founded Learnistan, a mission-locked Public Benefit Corporation majority-owned by LEARN that develops culturally grounded technology and digital learning platforms for overlooked communities.
+            </p>
+            <p>
+              At the Wellesley Centers for Women, Durrani conducts research and develops practical models supporting girls’ education and maternal and infant health. She holds a Master of Education in Education Policy Analysis from the Harvard Graduate School of Education and has been recognized globally for her leadership in educational equity and human rights.
+            </p>
+
+            <!-- Clean Pull Quote -->
+            <div class="border-l-2 border-[#7F1D1D] pl-5 py-1 my-6">
+              <p class="font-serif-editorial italic text-lg text-stone-800">
+                “Lack of education wasn’t a byproduct of poverty; it was a weapon. Denying it was deliberate and served a political purpose. It was meant to keep the girls silent, compliant, and disconnected from the world. It denied them a voice.”
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Institutional Leadership: LEARN & Learnistan -->
+      <section id="learn" class="bg-stone-100/80 border-y border-stone-200 py-16 sm:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-2xl mb-10">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7F1D1D] mb-2">Institutional Leadership</p>
+            <h2 class="font-serif-editorial text-3xl sm:text-4xl font-medium text-stone-900">
+              LEARN Afghan &amp; Learnistan
+            </h2>
+            <p class="mt-3 text-stone-600 text-base">
+              Combining grassroots community schooling and emergency relief inside Afghanistan with self-sustaining, mission-locked technology built by and for overlooked communities.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            <!-- LEARN Afghan Card -->
+            <article class="bg-white rounded-2xl border border-stone-200 p-7 sm:p-8 flex flex-col justify-between shadow-sm">
+              <div>
+                <div class="flex items-center justify-between gap-4 mb-4">
+                  <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-red-50 text-[#7F1D1D]">501(c)(3) Nonprofit · Founded 2018</span>
+                </div>
+                <h3 class="font-serif-editorial text-2xl font-medium text-stone-900 mb-3">LEARN Afghan</h3>
+                <p class="text-stone-600 text-sm sm:text-base leading-relaxed mb-5">
+                  A women-led Afghan organization operating community-based underground digital schools in Dari and Pashto, maternal and mental healthcare support, and emergency humanitarian relief across Afghanistan—with eight consecutive years of published impact and financial reports.
+                </p>
+                <div class="bg-stone-50 rounded-xl p-4 border border-stone-200/80 mb-6">
+                  <p class="text-xs font-semibold uppercase tracking-wider text-stone-500 mb-2">Verified Reach Snapshot</p>
+                  <span class="placeholder-tag">[MISSING DATA — INSERT HERE: Approved 1-line verified impact metrics — reconcile LEARN's 5,170 students / 25 schools / 24 provinces vs. WCW's 5,300 in-person / 6M radio / 2M SIM]</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-3 pt-2 border-t border-stone-100">
+                <a href="https://learnafghan.org/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#7F1D1D] hover:underline">
+                  Visit learnafghan.org ↗
+                </a>
+                <span class="text-stone-300">·</span>
+                <a href="https://learnafghan.org/pashtanas-diary/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-stone-700 hover:text-[#7F1D1D]">
+                  Read Pashtana’s Diary ↗
+                </a>
+              </div>
+            </article>
+
+            <!-- Learnistan Card -->
+            <article class="bg-white rounded-2xl border border-stone-200 p-7 sm:p-8 flex flex-col justify-between shadow-sm">
+              <div>
+                <div class="flex items-center justify-between gap-4 mb-4">
+                  <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-stone-100 text-stone-700">Public Benefit Corporation</span>
+                </div>
+                <h3 class="font-serif-editorial text-2xl font-medium text-stone-900 mb-3">Learnistan</h3>
+                <p class="text-stone-600 text-sm sm:text-base leading-relaxed mb-5">
+                  A mission-locked Delaware Public Benefit Corporation, majority-owned by LEARN, building durable digital products for communities overlooked by mainstream technology:
+                </p>
+                <ul class="space-y-2 text-sm text-stone-700 mb-6">
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#7F1D1D] font-bold">·</span>
+                    <span><strong>WellMate:</strong> Private, culturally native AI wellbeing companion for Muslim women on iOS and Android.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#7F1D1D] font-bold">·</span>
+                    <span><strong>TechSpace:</strong> Digital campus with a live in-browser coding lab, structured tracks, and innovation hub.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#7F1D1D] font-bold">·</span>
+                    <span><strong>LEARN AI Tutor:</strong> AI-powered learning in Pashto and Dari designed for low-connectivity environments.</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="flex flex-wrap gap-3 pt-2 border-t border-stone-100">
+                <a href="https://learnistan.org/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#7F1D1D] hover:underline">
+                  Visit learnistan.org ↗
+                </a>
+                <span class="text-stone-300">·</span>
+                <a href="https://www.learnistan.ai/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-stone-700 hover:text-[#7F1D1D]">
+                  Explore TechSpace (learnistan.ai) ↗
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scholarship & Research: Wellesley Centers for Women -->
+      <section id="wcw" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7F1D1D]">Scholarship &amp; Research</p>
+            <h2 class="font-serif-editorial text-3xl sm:text-4xl font-medium text-stone-900">
+              Wellesley Centers for Women
+            </h2>
+            <p class="text-stone-700 text-base leading-relaxed">
+              As an <strong>International Scholar-in-Residence</strong> at the Wellesley Centers for Women (WCW) at Wellesley College, Pashtana Durrani develops community-rooted models that expand access to girls’ education and strengthen maternal and infant healthcare in Afghanistan—bridging frontline grassroots implementation with global education policy.
+            </p>
+            <div class="space-y-3 pt-2">
+              <a href="https://www.wcwonline.org/Active-Researchers/pashtana-durrani" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-xl bg-white border border-stone-200 hover:border-[#7F1D1D] transition group">
+                <div>
+                  <p class="text-sm font-semibold text-stone-900 group-hover:text-[#7F1D1D]">Official WCW Researcher Profile</p>
+                  <p class="text-xs text-stone-500">wcwonline.org · Bio, research focus &amp; highlights</p>
+                </div>
+                <span class="text-stone-400 group-hover:text-[#7F1D1D]">↗</span>
+              </a>
+              <a href="https://www.wcwonline.org/HerRightToLearn" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-xl bg-white border border-stone-200 hover:border-[#7F1D1D] transition group">
+                <div>
+                  <p class="text-sm font-semibold text-stone-900 group-hover:text-[#7F1D1D]">Her Right to Learn: Educating Girls in Afghanistan</p>
+                  <p class="text-xs text-stone-500">WCW Featured Conversation · November 2025</p>
+                </div>
+                <span class="text-stone-400 group-hover:text-[#7F1D1D]">↗</span>
+              </a>
+              <a href="https://www.wcwonline.org/Research-Action-Annual-Report-2025/pashtana-durrani-travels-the-globe-on-behalf-of-afghan-girls" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-xl bg-white border border-stone-200 hover:border-[#7F1D1D] transition group">
+                <div>
+                  <p class="text-sm font-semibold text-stone-900 group-hover:text-[#7F1D1D]">WCW Research &amp; Action Annual Report Feature</p>
+                  <p class="text-xs text-stone-500">Pashtana Durrani Travels the Globe on Behalf of Afghan Girls · December 2025</p>
+                </div>
+                <span class="text-stone-400 group-hover:text-[#7F1D1D]">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="photo-placeholder rounded-2xl aspect-[4/3] w-full flex flex-col items-center justify-center p-8 text-center">
+              <p class="font-serif-editorial text-lg text-stone-800 font-medium mb-2">WCW / Academic Photo</p>
+              <p class="text-xs text-stone-600 mb-3">4:3 landscape · Unwatermarked editorial photo</p>
+              <span class="placeholder-tag">[MISSING DATA — INSERT HERE: Approved photo at Wellesley Centers for Women or policy forum from Qasim/Sahar/Khoshal]</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selected Honors & Recognition (Replaces fragmented /award page) -->
+      <section id="honors" class="bg-white border-y border-stone-200 py-16 sm:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="mb-10">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7F1D1D] mb-2">Recognition</p>
+            <h2 class="font-serif-editorial text-3xl sm:text-4xl font-medium text-stone-900">
+              Selected Honors &amp; Awards
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4 text-sm">
+            <div class="flex items-baseline justify-between gap-4 py-3 border-b border-stone-200">
+              <span class="font-medium text-stone-900">
+                <a href="https://www.wcwonline.org/2025/amnesty-international-usa-honors-pashtana-durrani" target="_blank" rel="noopener noreferrer" class="hover:text-[#7F1D1D] underline decoration-stone-300 underline-offset-4">Amnesty International USA Honor</a>
+              </span>
+              <span class="text-stone-500 shrink-0">2025</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-3 border-b border-stone-200">
+              <span class="font-medium text-stone-900">International Literacy Association (ILA) 30 Under 30</span>
+              <span class="text-stone-500 shrink-0">2025</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-3 border-b border-stone-200">
+              <span class="font-medium text-stone-900">Daughter of Greatness Award, Muhammad Ali Center</span>
+              <span class="text-stone-500 shrink-0">2024</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-3 border-b border-stone-200">
+              <span class="font-medium text-stone-900">Women’s Excellence Award, World Economic Forum</span>
+              <span class="text-stone-500 shrink-0">2024</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-3 border-b border-stone-200">
+              <span class="font-medium text-stone-900">
+                <a href="https://www.globalcitizen.org/en/content/global-citizen-award-alumni-pashtana-durrani/" target="_blank" rel="noopener noreferrer" class="hover:text-[#7F1D1D] underline decoration-stone-300 underline-offset-4">Global Citizen Award for Human Rights</a>
+              </span>
+              <span class="text-stone-500 shrink-0">2023</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-3 border-b border-stone-200">
+              <span class="font-medium text-stone-900">Muhammad Ali Humanitarian Award (Principle Award for Conviction)</span>
+              <span class="text-stone-500 shrink-0">2023</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-3 border-b border-stone-200">
+              <span class="font-medium text-stone-900">CEU Open Society Prize, Central European University</span>
+              <span class="text-stone-500 shrink-0">2023</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-3 border-b border-stone-200">
+              <span class="font-medium text-stone-900">UN Young Activists Award</span>
+              <span class="text-stone-500 shrink-0">2022</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-3 border-b border-stone-200">
+              <span class="font-medium text-stone-900">
+                <a href="https://www.bbc.com/news/world-59514598" target="_blank" rel="noopener noreferrer" class="hover:text-[#7F1D1D] underline decoration-stone-300 underline-offset-4">BBC 100 Women</a>
+              </span>
+              <span class="text-stone-500 shrink-0">2021</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-3 border-b border-stone-200">
+              <span class="font-medium text-stone-900">Tällberg-SNF-Eliasson Emerging Leader Prize</span>
+              <span class="text-stone-500 shrink-0">2021</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-3 border-b border-stone-200">
+              <span class="font-medium text-stone-900">Malala Fund Global Education Champion</span>
+              <span class="text-stone-500 shrink-0">2020</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Home Preview Band: Book & Media -->
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          <div class="bg-white rounded-2xl border border-stone-200 p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7F1D1D] mb-2">Memoir</p>
+              <h3 class="font-serif-editorial text-2xl font-medium text-stone-900 mb-2">Last to Eat, Last to Learn</h3>
+              <p class="text-sm text-stone-500 mb-4">By Pashtana Durrani with Tamara Bralo · Citadel Press (2024) · Audiobook (2026)</p>
+              <p class="text-stone-600 text-sm leading-relaxed mb-6">
+                A firsthand account of growing up in a family-run community school in Kandahar, founding LEARN Afghan, and defending girls’ education in Afghanistan against extraordinary odds.
+              </p>
+            </div>
+            <button type="button" data-nav="book" class="self-start inline-flex items-center gap-2 text-sm font-semibold text-[#7F1D1D] hover:underline">
+              Explore the Book →
+            </button>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-stone-200 p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7F1D1D] mb-2">Media &amp; Press</p>
+              <h3 class="font-serif-editorial text-2xl font-medium text-stone-900 mb-2">Broadcast, Print &amp; Press Kit</h3>
+              <p class="text-sm text-stone-500 mb-4">PBS NewsHour · BBC News · CBC Radio · GZERO World · Global Citizen · Brookings</p>
+              <p class="text-stone-600 text-sm leading-relaxed mb-6">
+                Browse selected interviews, features, policy panels, and download the refreshed editorial Press Kit and approved high-resolution press photography.
+              </p>
+            </div>
+            <button type="button" data-nav="media" class="self-start inline-flex items-center gap-2 text-sm font-semibold text-[#7F1D1D] hover:underline">
+              View Media &amp; Press →
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== VIEW 2: BOOK ==================== -->
+    <div id="view-book" class="view-panel">
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Book Cover Placeholder -->
+          <div class="lg:col-span-4">
+            <div class="photo-placeholder rounded-xl aspect-[2/3] w-full max-w-xs mx-auto flex flex-col items-center justify-center p-6 text-center shadow-sm">
+              <p class="font-serif-editorial text-xl font-medium text-stone-900 mb-1">Last to Eat,<br />Last to Learn</p>
+              <p class="text-xs text-stone-600 mb-4">Hardcover Jacket Art (2:3)</p>
+              <span class="placeholder-tag">[MISSING DATA — INSERT HERE: High-res official book cover image from Qasim/Sahar/Khoshal]</span>
+            </div>
+          </div>
+
+          <!-- Book Details -->
+          <div class="lg:col-span-8 space-y-6">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7F1D1D] mb-2">Memoir</p>
+              <h1 class="font-serif-editorial text-4xl sm:text-5xl font-medium text-stone-900 leading-tight">
+                Last to Eat, Last to Learn
+              </h1>
+              <p class="font-serif-editorial italic text-xl text-stone-600 mt-2">
+                My Life in Afghanistan Fighting to Educate Women
+              </p>
+              <p class="text-sm font-medium text-stone-800 mt-3">
+                By Pashtana Durrani with Tamara Bralo
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-x-6 gap-y-2 text-xs text-stone-600 py-3 border-y border-stone-200">
+              <span><strong>Hardcover:</strong> Citadel Press (Kensington Publishing) · Feb 20, 2024 · 224 pp. · ISBN 9780806542447</span>
+              <span><strong>Audiobook:</strong> HighBridge Audio · Mar 10, 2026</span>
+            </div>
+
+            <p class="text-stone-700 text-base leading-relaxed">
+              In <em>Last to Eat, Last to Learn</em>, Pashtana Durrani recounts her journey from growing up in a family-run community school in Kandahar to founding LEARN Afghan, the country’s first digital school network, and continuing to educate Afghan girls after the 2021 Taliban takeover. Combining personal history with sharp insight into Afghan society, tribal resilience, and the fight for educational equity, the memoir documents what it takes to defend the right to learn against extraordinary odds.
+            </p>
+
+            <!-- Verified Purchase Links -->
+            <div class="pt-2">
+              <h2 class="text-xs font-semibold uppercase tracking-[0.16em] text-stone-500 mb-3">Where to Find the Book</h2>
+              <div class="flex flex-wrap gap-3">
+                <a href="https://www.penguinrandomhouse.com/books/718626/last-to-eat-last-to-learn-by-pashtana-durrani-tamara-bralo/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#7F1D1D] text-white text-sm font-medium hover:bg-[#631717] transition">
+                  Hardcover (Citadel / PRH) ↗
+                </a>
+                <a href="https://libro.fm/audiobooks/9781696612210-last-to-eat-last-to-learn" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-stone-800 border border-stone-300 text-sm font-medium hover:border-[#7F1D1D] hover:text-[#7F1D1D] transition">
+                  Audiobook (Libro.fm) ↗
+                </a>
+                <a href="https://www.goodreads.com/book/show/62192921-last-to-eat-last-to-learn" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-stone-800 border border-stone-300 text-sm font-medium hover:border-[#7F1D1D] hover:text-[#7F1D1D] transition">
+                  Goodreads ↗
+                </a>
+              </div>
+              <div class="mt-3">
+                <span class="placeholder-tag">[MISSING DATA — INSERT HERE: Preferred direct Amazon &amp; Bookshop.org purchase URLs from Qasim/Sahar/Khoshal]</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Praise for the Book (Static 2-column grid instead of hidden carousel) -->
+        <div class="mt-16 pt-12 border-t border-stone-200">
+          <h2 class="font-serif-editorial text-2xl sm:text-3xl font-medium text-stone-900 mb-8">
+            Praise for <em>Last to Eat, Last to Learn</em>
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <blockquote class="bg-white rounded-2xl border border-stone-200 p-7 flex flex-col justify-between">
+              <p class="font-serif-editorial italic text-lg text-stone-800 leading-relaxed">
+                “Pashtana’s story highlights the resourcefulness and bravery of young women in Afghanistan. I hope readers will be inspired by her mission to give every girl the education she deserves and the opportunity to pursue her dreams.”
+              </p>
+              <footer class="mt-5 text-xs font-semibold uppercase tracking-wider text-stone-500">
+                — Malala Yousafzai
+              </footer>
+            </blockquote>
+            <blockquote class="bg-white rounded-2xl border border-stone-200 p-7 flex flex-col justify-between">
+              <p class="font-serif-editorial italic text-lg text-stone-800 leading-relaxed">
+                “The breathtaking story of a young Afghan activist who will make history... Pashtana shares an acute and clever insight... She understands Afghanistan and Pashtun society as well as Western culture. She brings an enlightened view of these two worlds that do not understand each other.”
+              </p>
+              <footer class="mt-5 text-xs font-semibold uppercase tracking-wider text-stone-500">
+                — Marina Wutholen, Director of dev.tv &amp; Founder, Young Activists Summit
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+
+        <!-- International Editions (Replaces untranslated truncated German blurb) -->
+        <div class="mt-12 bg-stone-100/80 rounded-2xl border border-stone-200 p-7">
+          <h2 class="font-serif-editorial text-xl font-medium text-stone-900 mb-2">International Editions</h2>
+          <p class="text-sm text-stone-600 mb-3">
+            <em>Last to Eat, Last to Learn</em> is also available in German under the title <em>Lasst uns lernen!</em>
+          </p>
+          <span class="placeholder-tag">[MISSING DATA — INSERT HERE: Verified German (and Italian, if published) publisher links from Qasim/Sahar/Khoshal]</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== VIEW 3: MEDIA & PRESS ==================== -->
+    <div id="view-media" class="view-panel">
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+        <div class="max-w-3xl mb-10">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7F1D1D] mb-2">Media &amp; Press</p>
+          <h1 class="font-serif-editorial text-4xl sm:text-5xl font-medium text-stone-900">
+            Selected Appearances &amp; Coverage
+          </h1>
+          <p class="mt-3 text-stone-600 text-base">
+            Broadcast interviews, institutional features, and policy panels on girls’ education, humanitarian resilience, and technology for overlooked communities.
+          </p>
+        </div>
+
+        <!-- Refreshed Non-Promotional Press Kit Resource Box -->
+        <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 mb-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <h2 class="font-serif-editorial text-2xl font-medium text-stone-900">Editorial Press Kit</h2>
+            <p class="text-sm text-stone-600 leading-relaxed">
+              Download the refreshed 2-page press fact sheet (canonical 50-word and 150-word bios, institutional links, book metadata, and honors) alongside approved high-resolution press photography.
+            </p>
+            <div class="pt-1">
+              <span class="placeholder-tag">[MISSING DATA — INSERT HERE: Final designed 2026 Press Kit PDF &amp; approved headshot ZIP from Qasim/Sahar/Khoshal]</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <button type="button" data-nav="contact" class="px-5 py-2.5 rounded-full bg-[#7F1D1D] text-white text-sm font-medium hover:bg-[#631717] transition">
+              Request Press Materials
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2 mb-8" role="group" aria-label="Filter media appearances">
+          <button type="button" data-media-filter="all" class="media-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-white transition">All (11)</button>
+          <button type="button" data-media-filter="broadcast" class="media-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-stone-700 border border-stone-300 hover:border-stone-900 transition">Broadcast &amp; Video</button>
+          <button type="button" data-media-filter="print" class="media-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-stone-700 border border-stone-300 hover:border-stone-900 transition">Print &amp; Profiles</button>
+          <button type="button" data-media-filter="policy" class="media-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-stone-700 border border-stone-300 hover:border-stone-900 transition">Academic &amp; Policy</button>
+        </div>
+
+        <!-- Uniform Editorial Press Grid (Zero broken thumbnails or empty columns) -->
+        <div id="press-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <div class="mt-8 p-5 rounded-xl bg-stone-100/80 border border-stone-200 text-sm text-stone-600">
+          <span class="placeholder-tag">[MISSING DATA — INSERT HERE: Additional 2025–2026 press links (e.g., March 3, 2026 Project Syndicate piece) &amp; outlet logos from Qasim/Sahar/Khoshal]</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== VIEW 4: CONTACT ==================== -->
+    <div id="view-contact" class="view-panel">
+      <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          <!-- Left Info -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7F1D1D] mb-2">Inquiries</p>
+              <h1 class="font-serif-editorial text-4xl sm:text-5xl font-medium text-stone-900">Contact</h1>
+              <p class="mt-4 text-stone-600 text-base leading-relaxed">
+                For media requests, research collaborations, policy briefings, or inquiries regarding LEARN Afghan, Learnistan, or <em>Last to Eat, Last to Learn</em>, please use the form.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-stone-200 p-6 space-y-4">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Direct Email Routing</p>
+                <p class="text-sm font-medium text-stone-900">info@pashtanadurrani.com</p>
+                <div class="mt-2">
+                  <span class="placeholder-tag">[MISSING DATA — INSERT HERE: Confirm active recipient email &amp; Formspree endpoint from Qasim/Sahar/Khoshal]</span>
+                </div>
+              </div>
+              <div class="pt-4 border-t border-stone-100">
+                <p class="text-xs font-semibold uppercase tracking-wider text-stone-500 mb-2">Official Channels</p>
+                <ul class="space-y-2 text-sm">
+                  <li><a href="https://twitter.com/BarakPashtana" target="_blank" rel="noopener noreferrer" class="text-stone-700 hover:text-[#7F1D1D] underline decoration-stone-300 underline-offset-4">X (Twitter) — @BarakPashtana ↗</a></li>
+                  <li><a href="https://www.instagram.com/afghania_barakzai/" target="_blank" rel="noopener noreferrer" class="text-stone-700 hover:text-[#7F1D1D] underline decoration-stone-300 underline-offset-4">Instagram — @afghania_barakzai ↗</a></li>
+                  <li><a href="https://www.facebook.com/pashtanadurrani.barak/" target="_blank" rel="noopener noreferrer" class="text-stone-700 hover:text-[#7F1D1D] underline decoration-stone-300 underline-offset-4">Facebook — /pashtanadurrani.barak ↗</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Form -->
+          <div class="lg:col-span-7">
+            <form id="contact-form" class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-5 shadow-sm" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="first-name" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">First Name *</label>
+                  <input id="first-name" name="first_name" type="text" required class="w-full rounded-lg border border-stone-300 px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-[#7F1D1D]" placeholder="Jane" />
+                </div>
+                <div>
+                  <label for="last-name" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">Last Name *</label>
+                  <input id="last-name" name="last_name" type="text" required class="w-full rounded-lg border border-stone-300 px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-[#7F1D1D]" placeholder="Doe" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">Email *</label>
+                  <input id="email" name="email" type="email" required class="w-full rounded-lg border border-stone-300 px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-[#7F1D1D]" placeholder="name@organization.org" />
+                </div>
+                <div>
+                  <label for="organization" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">Organization / Outlet</label>
+                  <input id="organization" name="organization" type="text" class="w-full rounded-lg border border-stone-300 px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-[#7F1D1D]" placeholder="Publication, university, or NGO" />
+                </div>
+              </div>
+
+              <div>
+                <label for="inquiry-type" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">Inquiry Type *</label>
+                <select id="inquiry-type" name="inquiry_type" required class="w-full rounded-lg border border-stone-300 px-3.5 py-2.5 text-sm text-stone-900 bg-white focus:outline-none focus:border-[#7F1D1D]">
+                  <option value="Media & Press">Media &amp; Press</option>
+                  <option value="Research & Academic">Research &amp; Academic</option>
+                  <option value="LEARN & Learnistan">LEARN &amp; Learnistan</option>
+                  <option value="Book & Publishing">Book &amp; Publishing</option>
+                  <option value="General">General Inquiry</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">Message *</label>
+                <textarea id="message" name="message" rows="5" required class="w-full rounded-lg border border-stone-300 px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-[#7F1D1D]" placeholder="Share details of your inquiry..."></textarea>
+              </div>
+
+              <div id="form-feedback" class="hidden rounded-lg px-4 py-3 text-sm"></div>
+
+              <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-[#7F1D1D] text-white text-sm font-medium hover:bg-[#631717] transition">
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Global Footer (Clean portfolio descriptor, zero GoLive/Jess Ekstrom credits, zero speaker pitch) -->
+  <footer class="bg-stone-900 text-stone-300 border-t border-stone-800 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-stone-800">
+        <div class="md:col-span-6 space-y-2">
+          <p class="font-serif-editorial text-xl text-white font-medium">Pashtana Durrani</p>
+          <p class="text-sm text-stone-400 leading-relaxed max-w-md">
+            Founder of LEARN Afghan &amp; Learnistan · Author of <em>Last to Eat, Last to Learn</em> · International Scholar-in-Residence, Wellesley Centers for Women
+          </p>
+        </div>
+        <div class="md:col-span-3 space-y-2 text-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-stone-400 mb-2">Portfolio</p>
+          <ul class="space-y-1.5">
+            <li><button type="button" data-nav="home" class="hover:text-white transition">Home</button></li>
+            <li><button type="button" data-nav="book" class="hover:text-white transition">Book</button></li>
+            <li><button type="button" data-nav="media" class="hover:text-white transition">Media &amp; Press</button></li>
+            <li><button type="button" data-nav="contact" class="hover:text-white transition">Contact</button></li>
+          </ul>
+        </div>
+        <div class="md:col-span-3 space-y-2 text-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-stone-400 mb-2">Institutions</p>
+          <ul class="space-y-1.5">
+            <li><a href="https://learnafghan.org/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">LEARN Afghan ↗</a></li>
+            <li><a href="https://learnistan.org/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Learnistan ↗</a></li>
+            <li><a href="https://www.learnistan.ai/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Learnistan TechSpace ↗</a></li>
+            <li><a href="https://www.wcwonline.org/Active-Researchers/pashtana-durrani" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Wellesley Centers for Women ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+        <p>© 2026 Pashtana Durrani. All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <a href="https://twitter.com/BarakPashtana" target="_blank" rel="noopener noreferrer" class="hover:text-stone-300 transition">X / Twitter</a>
+          <a href="https://www.instagram.com/afghania_barakzai/" target="_blank" rel="noopener noreferrer" class="hover:text-stone-300 transition">Instagram</a>
+          <a href="https://www.facebook.com/pashtanadurrani.barak/" target="_blank" rel="noopener noreferrer" class="hover:text-stone-300 transition">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const PRESS_ITEMS = [
+        {
+          id: 'global-citizen-2026',
+          outlet: 'Global Citizen',
+          date: 'Aug 25, 2026',
+          category: 'print',
+          title: 'Pashtana Durrani Won the Global Citizen Prize Three Years Ago',
+          summary: 'Alumni profile tracking LEARN Afghan’s continued expansion and long-term vision for Afghan girls’ education.',
+          url: 'https://www.globalcitizen.org/en/content/global-citizen-award-alumni-pashtana-durrani/'
+        },
+        {
+          id: 'wcw-annual-2025',
+          outlet: 'Wellesley Centers for Women',
+          date: 'Dec 8, 2025',
+          category: 'policy',
+          title: 'Pashtana Durrani Travels the Globe on Behalf of Afghan Girls',
+          summary: 'WCW Research & Action Annual Report feature covering Durrani’s international policy advocacy and scholarship.',
+          url: 'https://www.wcwonline.org/Research-Action-Annual-Report-2025/pashtana-durrani-travels-the-globe-on-behalf-of-afghan-girls'
+        },
+        {
+          id: 'wcw-video-2025',
+          outlet: 'Wellesley Centers for Women',
+          date: 'Nov 2025',
+          category: 'broadcast',
+          title: 'Her Right to Learn: Educating Girls in Afghanistan',
+          summary: 'Recorded WCW conversation examining LEARN Afghan’s community-based schooling and offline innovation.',
+          url: 'https://www.wcwonline.org/HerRightToLearn'
+        },
+        {
+          id: 'bbc-2025',
+          outlet: 'BBC News',
+          date: 'Mar 8, 2025',
+          category: 'broadcast',
+          title: 'Pashtana Durrani Tells Kasia Madera She Doesn’t Speak to the Taliban',
+          summary: 'International Women’s Day broadcast interview on BBC News discussing resistance and girls’ right to education.',
+          url: 'https://www.youtube.com/watch?v=yJgXtrCx0M0'
+        },
+        {
+          id: 'pbs-2024',
+          outlet: 'PBS NewsHour',
+          date: 'Aug 31, 2024',
+          category: 'broadcast',
+          title: 'Activists Secretly Educating Afghan Children Amid Taliban Crackdown',
+          summary: 'PBS NewsHour segment featuring Durrani on sustaining underground schools for Afghan girls.',
+          url: 'https://www.youtube.com/watch?v=eY9rFLopxJo'
+        },
+        {
+          id: 'wellesley-2022',
+          outlet: 'Wellesley College News',
+          date: 'Jan 24, 2022',
+          category: 'print',
+          title: 'In Pashtana Durrani’s Afghanistan, No Woman Will Be Left Behind',
+          summary: 'In-depth profile of Durrani’s appointment at WCW and the founding of LEARN Afghanistan.',
+          url: 'https://www.wellesley.edu/news/in-pashtana-durranis-afghanistan-no-woman-will-be-left-behind'
+        },
+        {
+          id: 'gzero-2021',
+          outlet: 'GZERO World',
+          date: 'Dec 7, 2021',
+          category: 'broadcast',
+          title: 'Afghan Activist Pashtana Durrani on Taliban Claims',
+          summary: 'Conversation with Ian Bremmer following Durrani’s exile and ongoing education work.',
+          url: 'https://www.gzeromedia.com/video/gzero-world-clips/afghan-activist-pashtana-durrani-who-fled-to-the-us-is-skeptical-of-talibans-claims'
+        },
+        {
+          id: 'bbc-100-2021',
+          outlet: 'BBC 100 Women',
+          date: 'Dec 2021',
+          category: 'print',
+          title: 'BBC 100 Women 2021 Honoree Profile',
+          summary: 'Recognition among the BBC’s 100 inspiring and influential women from around the world.',
+          url: 'https://www.bbc.com/news/world-59514598'
+        },
+        {
+          id: 'pbs-2021',
+          outlet: 'PBS NewsHour',
+          date: 'Aug 24, 2021',
+          category: 'broadcast',
+          title: 'As Afghan Women See Shrinking Public Spaces, One Activist Reveals How the World Can Help',
+          summary: 'Live interview with Amna Nawaz during the August 2021 crisis in Afghanistan.',
+          url: 'https://www.pbs.org/newshour/show/as-afghan-women-see-shrinking-public-spaces-one-activist-reveals-how-the-world-can-help'
+        },
+        {
+          id: 'cbc-2021',
+          outlet: 'CBC Radio — The Current',
+          date: 'Aug 17, 2021',
+          category: 'broadcast',
+          title: 'Afghan Educator Warns Words Must Be Measured Against Actions',
+          summary: 'National Canadian radio interview addressing women’s rights and education immediately following the Taliban takeover.',
+          url: 'https://www.cbc.ca/radio/thecurrent/the-current-for-aug-17-2021-1.6143452/as-taliban-offers-reassurances-for-women-afghan-educator-warns-words-must-be-measured-against-actions-1.6143672'
+        },
+        {
+          id: 'brookings-panel',
+          outlet: 'Brookings Institution',
+          date: 'Policy Panel',
+          category: 'policy',
+          title: 'Women in Afghanistan and the Role of US Support',
+          summary: 'Panel discussion alongside policy leaders on sustaining support for Afghan women and education.',
+          url: 'https://www.brookings.edu/events/women-in-afghanistan-and-the-role-of-us-support/'
+        }
+      ];
+
+      let activeView = 'home';
+      let activeMediaFilter = 'all';
+
+      const views = {
+        home: document.getElementById('view-home'),
+        book: document.getElementById('view-book'),
+        media: document.getElementById('view-media'),
+        contact: document.getElementById('view-contact')
+      };
+
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+
+      function showView(viewName, anchorId) {
+        if (!views[viewName]) viewName = 'home';
+        activeView = viewName;
+
+        Object.keys(views).forEach(function (key) {
+          views[key].classList.toggle('active', key === viewName);
+        });
+
+        document.querySelectorAll('.nav-btn').forEach(function (btn) {
+          const isMatch = btn.dataset.nav === viewName && !btn.dataset.anchor && !anchorId;
+          btn.classList.toggle('nav-link-active', isMatch);
+        });
+
+        if (mobileMenu) {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        if (anchorId) {
+          setTimeout(function () {
+            const target = document.getElementById(anchorId);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 40);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      function renderPressGrid() {
+        const grid = document.getElementById('press-grid');
+        if (!grid) return;
+
+        const filtered = activeMediaFilter === 'all'
+          ? PRESS_ITEMS
+          : PRESS_ITEMS.filter(function (item) { return item.category === activeMediaFilter; });
+
+        grid.innerHTML = filtered.map(function (item) {
+          return (
+            '<article class="bg-white rounded-2xl border border-stone-200 p-6 flex flex-col justify-between hover:border-[#7F1D1D]/50 transition">' +
+              '<div>' +
+                '<div class="flex items-center justify-between gap-2 text-xs text-stone-500 mb-3">' +
+                  '<span class="font-semibold uppercase tracking-wider text-[#7F1D1D]">' + item.outlet + '</span>' +
+                  '<span>' + item.date + '</span>' +
+                '</div>' +
+                '<h3 class="font-serif-editorial text-lg font-medium text-stone-900 leading-snug mb-2">' + item.title + '</h3>' +
+                '<p class="text-sm text-stone-600 leading-relaxed mb-5">' + item.summary + '</p>' +
+              '</div>' +
+              '<a href="' + item.url + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-stone-800 hover:text-[#7F1D1D] transition">' +
+                'View Coverage ↗' +
+              '</a>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      // Navigation listeners
+      document.querySelectorAll('[data-nav]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          const view = el.dataset.nav;
+          const anchor = el.dataset.anchor || null;
+          const newHash = anchor ? '#' + anchor : '#' + view;
+          try { history.replaceState(null, '', newHash); } catch (e) {}
+          showView(view, anchor);
+        });
+      });
+
+      // Mobile menu toggle
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', function () {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+      }
+
+      // Media filter listeners
+      document.querySelectorAll('.media-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeMediaFilter = btn.dataset.mediaFilter;
+          document.querySelectorAll('.media-filter-btn').forEach(function (b) {
+            const active = b.dataset.mediaFilter === activeMediaFilter;
+            b.className = active
+              ? 'media-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-white transition'
+              : 'media-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-stone-700 border border-stone-300 hover:border-stone-900 transition';
+          });
+          renderPressGrid();
+        });
+      });
+
+      // Contact form submission (static-safe confirmation)
+      const contactForm = document.getElementById('contact-form');
+      const formFeedback = document.getElementById('form-feedback');
+      if (contactForm && formFeedback) {
+        contactForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const firstName = document.getElementById('first-name').value.trim();
+          const lastName = document.getElementById('last-name').value.trim();
+          const email = document.getElementById('email').value.trim();
+          const inquiryType = document.getElementById('inquiry-type').value;
+          const message = document.getElementById('message').value.trim();
+
+          if (!firstName || !lastName || !email || !email.includes('@') || !message) {
+            formFeedback.textContent = 'Please complete all required fields with a valid email address.';
+            formFeedback.className = 'rounded-lg px-4 py-3 text-sm bg-red-50 text-[#7F1D1D] border border-red-200';
+            return;
+          }
+
+          formFeedback.textContent = 'Thank you, ' + firstName + '. Your ' + inquiryType + ' message is validated in this preview. Connect your Formspree endpoint (or mailto routing) in GitHub Pages to deliver live submissions.';
+          formFeedback.className = 'rounded-lg px-4 py-3 text-sm bg-emerald-50 text-emerald-900 border border-emerald-200';
+          contactForm.reset();
+        });
+      }
+
+      // Placeholder highlight toggle & dismiss
+      const toggleBtn = document.getElementById('toggle-placeholders-btn');
+      const dismissBtn = document.getElementById('dismiss-banner-btn');
+      const reviewBanner = document.getElementById('review-banner');
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          const muted = document.body.classList.toggle('hide-placeholders');
+          toggleBtn.textContent = muted ? 'Highlight Placeholders' : 'Mute Placeholder Highlights';
+        });
+      }
+      if (dismissBtn && reviewBanner) {
+        dismissBtn.addEventListener('click', function () {
+          reviewBanner.classList.add('hidden');
+        });
+      }
+
+      // Hash routing support (including GitHub Pages redirect stubs)
+      function applyHashRoute() {
+        const hash = (window.location.hash || '').replace('#', '').toLowerCase();
+        if (hash === 'book' || hash === 'media' || hash === 'contact') {
+          showView(hash, null);
+        } else if (hash === 'learn' || hash === 'wcw' || hash === 'honors' || hash === 'about') {
+          showView('home', hash);
+        } else {
+          showView('home', null);
+        }
+      }
+
+      window.addEventListener('hashchange', applyHashRoute);
+      renderPressGrid();
+      applyHashRoute();
+    })();
+  </script>
+</body>
+</html>
